@@ -1,0 +1,238 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: "Helvetica Neue", "Avenir Next", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "SFMono-Regular", ui-monospace, "Cascadia Mono", "Menlo", monospace;
+    --bg-canvas: #F7F7F5;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #EFEFEB;
+    --border-hairline: #E2E2DC;
+    --text-primary: #09090B;
+    --text-secondary: #52525B;
+    --text-muted: #71717A;
+    --accent-blue: #007BFF;
+    color-scheme: light;
+  }
+
+  .dark {
+    --bg-canvas: #09090B;
+    --bg-surface: #111114;
+    --bg-subtle: #18181C;
+    --border-hairline: #232329;
+    --text-primary: #F7F7F5;
+    --text-secondary: #A1A1AA;
+    --text-muted: #71717A;
+    --accent-blue: #007BFF;
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Telegram-style expanding circular view transition for Dark/Light toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Fallback ripple animation (transform & opacity only) */
+@keyframes theme-ripple-fallback {
+  0% {
+    transform: scale(0);
+    opacity: 0.32;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.animate-theme-ripple {
+  animation: theme-ripple-fallback 360ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Splash logo scale-in (transform & opacity only) */
+@keyframes badord-logo-in {
+  0% {
+    transform: scale(0.86);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-logo-in {
+  animation: badord-logo-in 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Splash 5s progress bar (transform scaleX only) */
+@keyframes badord-splash-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-splash-progress {
+  transform-origin: left center;
+  animation: badord-splash-progress 5000ms linear forwards;
+}
+
+/* Court tap ripple (transform & opacity only) */
+@keyframes court-tap-ripple {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.animate-court-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: court-tap-ripple 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle pin entrance (transform & opacity only) */
+@keyframes pin-pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-pin-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pin-pop 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Trajectory line fade-in */
+@keyframes line-fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-line-in {
+  animation: line-fade-in 150ms ease-out forwards;
+}
+
+/* 3-bar audio visualizer (GPU transform scaleY only) */
+@keyframes voice-bar-1 {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes voice-bar-2 {
+  0%, 100% { transform: scaleY(0.5); }
+  40% { transform: scaleY(0.2); }
+  75% { transform: scaleY(1); }
+}
+
+@keyframes voice-bar-3 {
+  0%, 100% { transform: scaleY(0.35); }
+  35% { transform: scaleY(0.95); }
+  70% { transform: scaleY(0.25); }
+}
+
+.animate-voice-bar-1 {
+  transform-origin: bottom center;
+  animation: voice-bar-1 480ms ease-in-out infinite;
+}
+
+.animate-voice-bar-2 {
+  transform-origin: bottom center;
+  animation: voice-bar-2 540ms ease-in-out infinite;
+}
+
+.animate-voice-bar-3 {
+  transform-origin: bottom center;
+  animation: voice-bar-3 440ms ease-in-out infinite;
+}
+
+/* Animated SVG Checkmark Completion (transform & opacity only) */
+@keyframes check-ring-in {
+  0% {
+    transform: scale(0.72);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes check-tick-in {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-check-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: check-ring-in 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-check-tick {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: check-tick-in 320ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-logo-in,
+  .animate-court-ripple,
+  .animate-pin-pop,
+  .animate-theme-ripple,
+  .animate-line-in,
+  .animate-voice-bar-1,
+  .animate-voice-bar-2,
+  .animate-voice-bar-3,
+  .animate-check-ring,
+  .animate-check-tick {
+    animation-duration: 1ms !important;
+  }
+}

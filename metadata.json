@@ -1,0 +1,6 @@
+{
+  "name": "BADORD",
+  "description": "Offline-first badminton training and mistake tracker with 2-tap court diagnosis and Focus 3 mental cue briefings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

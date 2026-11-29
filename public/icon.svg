@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <rect width="64" height="64" rx="12" fill="#09090B" />
+  <path d="M15 10V54" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="square" />
+  <path d="M15 11.5H27.5C35.2 11.5 40.5 15.8 40.5 22C40.5 28.2 35.2 32.5 27.5 32.5H15" stroke="#FFFFFF" stroke-width="3.8" stroke-linejoin="round" />
+  <line x1="22.5" y1="13" x2="22.5" y2="31" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1" />
+  <line x1="29" y1="13.2" x2="29" y2="30.8" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1" />
+  <line x1="35" y1="15.5" x2="35" y2="28.5" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1" />
+  <line x1="16.5" y1="18" x2="38.5" y2="18" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1" />
+  <line x1="16.5" y1="26" x2="38.5" y2="26" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1" />
+  <path d="M15 32.5H29.5C37.5 32.5 42.5 36.7 42.5 43.2C42.5 49.7 37.5 53.5 29.5 53.5H15" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" />
+  <g transform="translate(46, 15) rotate(-32)">
+    <path d="M-3.4 4.5C-3.4 6.6 -1.9 8.2 0 8.2C1.9 8.2 3.4 6.6 3.4 4.5H-3.4Z" fill="#007BFF" />
+    <line x1="-3.8" y1="3.4" x2="3.8" y2="3.4" stroke="#FFFFFF" stroke-width="1.1" />
+    <path d="M-2.2 3.2L-6.8 -8.2L-2.6 -7.2L-0.8 3.2Z" fill="#007BFF" />
+    <path d="M-1.2 3.2L0 -9.8L1.2 3.2Z" fill="#007BFF" />
+    <path d="M2.2 3.2L6.8 -8.2L2.6 -7.2L0.8 3.2Z" fill="#007BFF" />
+  </g>
+</svg>
